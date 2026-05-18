@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 
 <html>
@@ -124,4 +125,49 @@
 
 </body>
 
+=======
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Relogin</title>
+
+    <style>
+    body {
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    h1 {
+        color: #02570e;
+        font-size:100px;
+        font-family: monospace;
+    }
+    </style>
+
+</head>
+
+<body>
+
+    <h1 id="Relogin">00:00:00</h1></h1>
+
+    <script>
+        function mostrarHora() {
+            var agora = new Date ();
+            var horas = String(agora.getHours()) . padStart(2, "0");
+            var minutos = String(agora.getMinutes()) . padStart(2, "0");
+            var segundos = String(agora.getSeconds()) . padStart(2,"0");
+            document.getElementById("Relogin") . textContent = horas + ":" + minutos + ":" + segundos;
+        }
+        setInterval(mostrarHora, 1000);
+    </script>
+
+</body>
+
+>>>>>>> ff84f8abe542f079b52db7b0ef3b8fad8e2e7527
 </html>
