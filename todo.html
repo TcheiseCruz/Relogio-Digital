@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-do List</title>
+    <style>
+    body {
+        background-color: black;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 100px;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    #menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        padding: 16px;
+        background: #111;
+        border-bottom: 1px solid #00e5a0;
+        z-index: 999;
+    }
+
+    #menu a {
+        color: #00e5a0;
+        text-decoration: none;
+        font-family: monospace;
+        font-size: 18px;
+    }
+
+    #menu a:hover { color: white; }
+
+    h2 {
+        color: #44445a;
+        font-family: monospace;
+        font-size: 20px;
+        letter-spacing: 0.2em;
+        margin-bottom: 24px;
+    }
+
+    #input-box {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    input[type="text"] {
+        background: #111;
+        color: #00e5a0;
+        border: 1px solid #00e5a0;
+        padding: 10px 20px;
+        font-size: 18px;
+        font-family: monospace;
+        border-radius: 8px;
+        width: 320px;
+    }
+
+    button {
+        background: transparent;
+        color: #00e5a0;
+        border: 1px solid #00e5a0;
+        padding: 10px 20px;
+        font-size: 18px;
+        font-family: monospace;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #00e5a0;
+        color: black;
+    }
+
+    #lista {
+        list-style: none;
+        padding: 0;
+        width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #lista li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #00e5a0;
+        font-family: monospace;
+        font-size: 18px;
+        border: 1px solid #1e1e28;
+        padding: 12px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    #lista li.feito {
+        color: #44445a;
+        text-decoration: line-through;
+        border-color: #1a1a1a;
+    }
+
+    .btn-remover {
+        background: transparent;
+        border: none;
+        color: #44445a;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 0 4px;
+    }
+
+    .btn-remover:hover {
+        color: #ff4444;
+        background: transparent;
+    }
+    </style>
+</head>
+<body>
+    <nav id="menu">
+        <a href="index.html">🕐 Relógio</a>
+        <a href="pomodoro.html">🍅 Pomodoro</a>
+        <a href="todo.html">📝 To-do</a>
+    </nav>
+
+    <h2>TO-DO LIST</h2>
+
+    <div id="input-box">
+        <input type="text" id="nova-tarefa" placeholder="Nova tarefa...">
+        <button onclick="adicionarTarefa()">+ Adicionar</button>
+    </div>
+
+    <ul id="lista"></ul>
+
+    <script>
+        function adicionarTarefa() {
+            var input = document.getElementById("nova-tarefa");
+            var texto = input.value.trim();
+
+            if (texto === "") {
+                alert("Digite uma tarefa primeiro!");
+                return;
+            }
+
+            var li = document.createElement("li");
+            li.textContent = texto;
+
+            li.onclick = function() {
+                li.classList.toggle("feito");
+            };
+
+            var btnRemover = document.createElement("button");
+            btnRemover.textContent = "✕";
+            btnRemover.className = "btn-remover";
+            btnRemover.onclick = function(e) {
+                e.stopPropagation();
+                li.remove();
+            };
+
+            li.appendChild(btnRemover);
+            document.getElementById("lista").appendChild(li);
+
+            input.value = "";
+            input.focus();
+        }
+
+        document.getElementById("nova-tarefa").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") adicionarTarefa();
+        });
+    </script>
+</body>
+</html>

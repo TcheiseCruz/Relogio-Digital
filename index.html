@@ -81,10 +81,43 @@
         display: flex;
         gap: 12px;
     }
+
+    #menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        padding: 16px;
+        background:#111;
+        border-bottom: 1px solid #00e5a0;
+        z-index: 999;
+    }
+
+    #menu a {
+        color: #00e5a0;
+        text-decoration: none;
+        font-family: monospace;
+        font-size: 18px;
+        letter-spacing: 0.05em;
+    }
+
+    #menu a:hover {
+        color: white;
+    }
     </style>
 </head>
 
 <body>
+
+    <nav id="menu">
+        <a href="index.html">🕐 Relógin</a>
+        <a href="pomodoro.html">🍅 Pomodoro</a>
+        <a href="todo.html">📝 To-do</a>
+    </nav>
+
     <h1 id="Relogin">00:00:00</h1>
     <div id="alarme-box">
         <input type="time" id="horario-alarme">
