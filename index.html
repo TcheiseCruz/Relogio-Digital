@@ -1,7 +1,10 @@
 <!DOCTYPE html>
+
 <html>
+
 <head>
     <title>Relogin</title>
+
     <style>
     body {
         background-color: black;
@@ -11,11 +14,13 @@
         height: 100vh;
         flex-direction: column;
     }
+
     h1 {
         color: #00e5a0;
         font-size: 100px;
         font-family: monospace;
     }
+
     #alarme-box {
         display: flex;
         flex-direction: column;
@@ -23,6 +28,7 @@
         gap: 12px;
         margin-top: 32px;
     }
+
     input[type="time"] {
         background: #111;
         color: #00e5a0;
@@ -32,6 +38,7 @@
         font-family: monospace;
         border-radius: 8px;
     }
+
     button {
         background: transparent;
         color: #00e5a0;
@@ -42,24 +49,56 @@
         border-radius: 8px;
         cursor: pointer;
     }
+
     button:hover {
         background: #00e5a0;
         color: black;
     }
+
     #status-alarme {
         color: #44445a;
         font-family: monospace;
         font-size: 16px;
         letter-spacing: 0.1em;
     }
+
+    #cronometro-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin-top: 48px;
+    }
+
+    #cronometro {
+        color: #00e5a0;
+        font-size: 80px;
+        font-family: monospace;
+        margin: 0;
+    }
+
+    #botoes {
+        display: flex;
+        gap: 12px;
+    }
     </style>
 </head>
+
 <body>
     <h1 id="Relogin">00:00:00</h1>
     <div id="alarme-box">
         <input type="time" id="horario-alarme">
         <button onclick="ativarAlarme()">Ativar Alarme</button>
         <p id="status-alarme">Nenhum alarme ativo</p>
+    </div>
+
+    <div id="cronometro-box">
+        <h2 id="cronometro">00:00:00</h2>
+        <div id="botoes">
+            <button onclick="iniciar()">▶️ Iniciar</button>
+            <button onclick="pausar()">⏸️ Pausar</button>
+            <button onclick="zerar()">🔄 Zerar</button>
+        </div>
     </div>
     <script>
         var horarioAlarme = null;
@@ -99,6 +138,39 @@
             oscilador.start();
             oscilador.stop(contexto.currentTime + 1);
         }
+
+        var tempoTotal = 0;
+        var cronometroAtivo = false;
+        var intervalo = null;
+
+        function iniciar() {
+            if (cronometroAtivo) return;
+            cronometroAtivo = true;
+            intervalo = setInterval (function() {
+                tempoTotal++;
+                atualizarCronometro();
+            }, 1000);
+
+        }
+
+        function pausar() {
+            cronometroAtivo = false;
+            clearInterval(intervalo);
+        }
+
+        function zerar () {
+            pausar ();
+            tempoTotal = 0;
+            atualizarCronometro();
+        }
+
+        function atualizarCronometro() {
+            var horas = String(Math.floor(tempoTotal / 3600)) .padStart(2, "0");
+            var minutos = String(Math.floor((tempoTotal % 3600) / 60)) .padStart(2, "0");
+            var segundos = String(tempoTotal % 60) .padStart(2, "0");
+            document.getElementById("cronometro") .textContent = horas + ":" + minutos + ":" + segundos;
+        }
+
 
         setInterval(mostrarHora, 1000);
     </script>
