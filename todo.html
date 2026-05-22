@@ -120,6 +120,7 @@
     }
     </style>
 </head>
+
 <body>
     <nav id="menu">
         <a href="index.html">🕐 Relógio</a>
@@ -136,41 +137,77 @@
 
     <ul id="lista"></ul>
 
-    <script>
-        function adicionarTarefa() {
-            var input = document.getElementById("nova-tarefa");
-            var texto = input.value.trim();
+   <script>
+    function criarItemNaLista(texto, feito) {
+        var li = document.createElement("li");
+        li.textContent = texto;
 
-            if (texto === "") {
-                alert("Digite uma tarefa primeiro!");
-                return;
-            }
+        if (feito) li.classList.add("feito");
 
-            var li = document.createElement("li");
-            li.textContent = texto;
+        li.onclick = function() {
+            li.classList.toggle("feito");
+            salvarTarefas();
+        };
 
-            li.onclick = function() {
-                li.classList.toggle("feito");
-            };
+        var btnRemover = document.createElement("button");
+        btnRemover.textContent = "✕";
+        btnRemover.className = "btn-remover";
+        btnRemover.onclick = function(e) {
+            e.stopPropagation();
+            li.remove();
+            salvarTarefas();
+        };
 
-            var btnRemover = document.createElement("button");
-            btnRemover.textContent = "✕";
-            btnRemover.className = "btn-remover";
-            btnRemover.onclick = function(e) {
-                e.stopPropagation();
-                li.remove();
-            };
+        li.appendChild(btnRemover);
+        document.getElementById("lista").appendChild(li);
+    }
 
-            li.appendChild(btnRemover);
-            document.getElementById("lista").appendChild(li);
+    function adicionarTarefa() {
+        var input = document.getElementById("nova-tarefa");
+        var texto = input.value.trim();
 
-            input.value = "";
-            input.focus();
+        if (texto === "") {
+            alert("Digite uma tarefa primeiro!");
+            return;
         }
 
-        document.getElementById("nova-tarefa").addEventListener("keypress", function(e) {
-            if (e.key === "Enter") adicionarTarefa();
+        criarItemNaLista(texto, false);
+        salvarTarefas();
+
+        input.value = "";
+        input.focus();
+    }
+
+    function salvarTarefas() {
+        var itens = document.querySelectorAll("#lista li");
+        var tarefas = [];
+
+        itens.forEach(function(item) {
+            tarefas.push({
+                texto: item.childNodes[0].textContent,
+                feito: item.classList.contains("feito")
+            });
         });
-    </script>
+
+        localStorage.setItem("tarefas", JSON.stringify(tarefas));
+    }
+
+    function carregarTarefas() {
+        var salvo = localStorage.getItem("tarefas");
+        if (salvo === null) return;
+
+        var tarefas = JSON.parse(salvo);
+        tarefas.forEach(function(tarefa) {
+            criarItemNaLista(tarefa.texto, tarefa.feito);
+        });
+    }
+
+    document.getElementById("nova-tarefa").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") adicionarTarefa();
+    });
+
+    carregarTarefas();
+</script>
+
 </body>
 </html>
